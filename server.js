@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const PORT = Number(process.env.PORT) || 3000;
-const HOST = process.env.HOST || "127.0.0.1";
+const HOST = process.env.HOST || "0.0.0.0";
 const PUBLIC_DIR = path.join(__dirname, "public");
 const JAR_FILENAME = "pulseclient-1.2.0.jar";
 const JAR_PATH = path.join(PUBLIC_DIR, "downloads", JAR_FILENAME);
@@ -118,5 +118,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-	console.log(`Pulse Client v1.2.0 (MC 1.21.11) localhost server running at http://localhost:${PORT}`);
+	console.log(`Pulse Client v1.2.0 (MC 1.21.11) server running on http://${HOST}:${PORT}`);
 });
